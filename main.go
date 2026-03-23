@@ -43,41 +43,45 @@ func maximum(data []int) int {
 
 // maxChunks returns the maximum number of elements in a chunks.
 func maxChunks(data []int) int {
-	// ваш код здесь
-	if len(data) == 0 {
-		return 0
-	}
-
-	if len(data) <= CHUNKS {
-		return maximum(data)
-	}
-
-	lenChunk := len(data) / CHUNKS
-	var wg sync.WaitGroup
-	sliceMaxNum := make([]int, 0, 8)
-	var mu sync.Mutex
-
-	for i := 0; i < len(data); i += lenChunk {
-		end := i + lenChunk
-		if end > len(data) {
-			end = len(data)
-		}
-
-		wg.Add(1)
-		go func(start, end int) {
-			maxNumber := maximum(data[start:end])
-			mu.Lock()
-			sliceMaxNum = append(sliceMaxNum, maxNumber)
-			mu.Unlock()
-			wg.Done()
-		}(i, end)
-	}
-
-	wg.Wait()
-	
-	maxValue := maximum(sliceMaxNum)
-
-	return maxValue
+    const CHUNKS = 4 // Define the constant
+    
+    if len(data) == 0 {
+        return 0
+    }
+    
+    if len(data) <= CHUNKS {
+        return maximum(data)
+    }
+    
+    lenChunk := len(data) / CHUNKS
+    if lenChunk == 0 {
+        lenChunk = 1
+    }
+    
+    var wg sync.WaitGroup
+    sliceMaxNum := make([]int, CHUNKS)
+    
+    for i := 0; i < CHUNKS; i++ {
+        start := i * lenChunk
+        end := start + lenChunk
+        if end > len(data) {
+            end = len(data)
+        }
+        if start >= len(data) {
+            break
+        }
+        
+        wg.Add(1)
+        go func(start, end, idx int) {
+            defer wg.Done()
+            maxNumber := maximum(data[start:end])
+            sliceMaxNum[idx] = maxNumber
+        }(start, end, i)
+    }
+    
+    wg.Wait()
+    
+    return maximum(sliceMaxNum)
 }
 
 func main() {

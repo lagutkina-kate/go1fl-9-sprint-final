@@ -1,6 +1,10 @@
 package main
 
-import "testing"
+import (
+	"testing"
+
+	"github.com/stretchr/testify/assert"
+)
 
 // Пишите тесты в этом файле
 func TestGenerateRandomElements(t *testing.T) {
@@ -27,17 +31,17 @@ func TestGenerateRandomElements(t *testing.T) {
 	}
 
 	for _, test := range tests {
-		t.Run(test.name, func(t *testing.T){
+		t.Run(test.name, func(t *testing.T) {
 			result := generateRandomElements(test.size)
 
-			if len(result) != test.expectedLen {
-                t.Errorf("got %v, want %v", len(result), test.expectedLen)
-            }
+			if !assert.Len(t, result, test.expectedLen) {
+				t.Errorf("got %v, want %v", len(result), test.expectedLen)
+			}
 		})
 	}
 }
 
-func TestMaximum(t *testing.T){
+func TestMaximum(t *testing.T) {
 	tests := []struct {
 		name        string
 		data        []int
@@ -61,17 +65,17 @@ func TestMaximum(t *testing.T){
 	}
 
 	for _, test := range tests {
-		t.Run(test.name, func(t *testing.T){
+		t.Run(test.name, func(t *testing.T) {
 			result := maximum(test.data)
 
-			if result != test.expectedMax {
-                t.Errorf("got %v, want %v", result, test.expectedMax)
-            }
+			if !assert.Equal(t, result, test.expectedMax) {
+				t.Errorf("got %v, want %v", result, test.expectedMax)
+			}
 		})
 	}
 }
 
-func TestMaxChunks(t *testing.T){
+func TestMaxChunks(t *testing.T) {
 	tests := []struct {
 		name        string
 		data        []int
@@ -95,12 +99,12 @@ func TestMaxChunks(t *testing.T){
 	}
 
 	for _, test := range tests {
-		t.Run(test.name, func(t *testing.T){
+		t.Run(test.name, func(t *testing.T) {
 			result := maxChunks(test.data)
 
-			if result != test.expectedMax {
-                t.Errorf("got %v, want %v", result, test.expectedMax)
-            }
+			if !assert.Equal(t, result, test.expectedMax) {
+				t.Errorf("got %v, want %v", result, test.expectedMax)
+			}
 		})
 	}
 }
