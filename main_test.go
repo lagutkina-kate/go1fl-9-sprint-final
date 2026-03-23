@@ -34,9 +34,7 @@ func TestGenerateRandomElements(t *testing.T) {
 		t.Run(test.name, func(t *testing.T) {
 			result := generateRandomElements(test.size)
 
-			if !assert.Len(t, result, test.expectedLen) {
-				t.Errorf("got %v, want %v", len(result), test.expectedLen)
-			}
+			assert.Len(t, result, test.expectedLen)
 		})
 	}
 }
@@ -68,9 +66,7 @@ func TestMaximum(t *testing.T) {
 		t.Run(test.name, func(t *testing.T) {
 			result := maximum(test.data)
 
-			if !assert.Equal(t, result, test.expectedMax) {
-				t.Errorf("got %v, want %v", result, test.expectedMax)
-			}
+			assert.Equal(t, result, test.expectedMax)
 		})
 	}
 }
@@ -102,9 +98,7 @@ func TestMaxChunks(t *testing.T) {
 		t.Run(test.name, func(t *testing.T) {
 			result := maxChunks(test.data)
 
-			if !assert.Equal(t, result, test.expectedMax) {
-				t.Errorf("got %v, want %v", result, test.expectedMax)
-			}
+			assert.Equal(t, result, test.expectedMax)
 		})
 	}
 }

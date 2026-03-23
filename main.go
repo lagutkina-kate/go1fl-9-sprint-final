@@ -19,9 +19,6 @@ func generateRandomElements(size int) []int {
 
 	for i := 0; i < size; i++ {
 		numRand := rand.Int()
-		if numRand == 0 {
-			continue
-		}
 
 		sliceNum = append(sliceNum, numRand)
 	}
@@ -51,33 +48,31 @@ func maxChunks(data []int) int {
 		return maximum(data)
 	}
 
-	numChunks := CHUNKS
-	if len(data) < CHUNKS {
-		numChunks = len(data)
-	}
+	//numChunks := CHUNKS
+	//if len(data) < CHUNKS {
+	//	numChunks = len(data)
+	//}
 
-	lenChunk := len(data) / numChunks
+	lenChunk := len(data) / CHUNKS
 	if lenChunk == 0 {
 		lenChunk = 1
 	}
 
 	var wg sync.WaitGroup
-	sliceMaxNum := make([]int, numChunks)
+	sliceMaxNum := make([]int, CHUNKS)
 
-	for i := 0; i < numChunks; i++ {
+	for i := 0; i < CHUNKS; i++ {
 		start := i * lenChunk
 		end := start + lenChunk
-		if i == numChunks-1 {
+		if i == CHUNKS-1 {
 			end = len(data)
 		}
 
 		wg.Add(1)
 		go func(start, end, idx int) {
 			defer wg.Done()
-			if start < end {
-				maxNumber := maximum(data[start:end])
-				sliceMaxNum[idx] = maxNumber
-			}
+			maxNumber := maximum(data[start:end])
+			sliceMaxNum[idx] = maxNumber
 		}(start, end, i)
 	}
 
